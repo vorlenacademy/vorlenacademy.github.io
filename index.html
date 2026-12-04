@@ -402,7 +402,7 @@ footer a{padding:8px 0}
       <a href="#videos">Class Videos</a>
       <a href="#services">Educational Services</a>
       <a href="#collaborations">Collaborations</a>
-      <a href="#billing">Billing Services</a>
+      <!-- <a href="#billing">Billing Services</a> -->
       <a href="#vision">Our Vision</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -425,7 +425,7 @@ footer a{padding:8px 0}
     <a href="#videos">Class Videos</a>
     <a href="#services">Educational Services</a>
     <a href="#collaborations">Collaborations</a>
-    <a href="#billing">Billing Services</a>
+    <!-- <a href="#billing">Billing Services</a> -->
     <a href="#vision">Our Vision</a>
     <a href="#contact">Contact</a>
     <a href="#courses"><strong>Explore Courses →</strong></a>
@@ -828,7 +828,8 @@ footer a{padding:8px 0}
 </section>
 
 <!-- 8. VORLEN BRAND ECOSYSTEM -->
-<!-- MEDICAL BILLING SERVICES (FOR US HEALTHCARE PROVIDERS) -->
+<!-- HIDDEN 2026-12-04: Medical Billing Services section (incl. Company Profile PDF link + provider inquiry form) hidden because Vorlen is not a registered company yet. To restore, remove this comment wrapper. 
+MEDICAL BILLING SERVICES (FOR US HEALTHCARE PROVIDERS) [section hidden 2026-12-04]
 <section id="billing">
   <div class="container">
     <div class="center">
@@ -958,6 +959,7 @@ footer a{padding:8px 0}
     </div>
   </div>
 </section>
+-->
 
 <section id="ecosystem">
   <div class="container">
@@ -1863,7 +1865,8 @@ footer a{padding:8px 0}
     $("collabForm").scrollIntoView({behavior: "smooth", block: "start"});
   }
 
-  /* ---------- Provider (billing services) inquiry form ---------- */
+  /* ---------- Provider (billing services) inquiry form — HIDDEN 2026-12-04: skipped unless the form exists ---------- */
+  if (document.getElementById("providerInquiryForm")) {
   var providerForm = $("providerInquiryForm"),
       providerSubmitting = false;
   var pPairs = [
@@ -1962,6 +1965,7 @@ footer a{padding:8px 0}
     $("providerWaBtn").href = waLink("Hello, I have submitted a billing services inquiry (Reference: " + payload.referenceId + ") for " + payload.practice + ". I would like to discuss the next steps.");
     showProviderView("success");
     $("providerForm").scrollIntoView({behavior: "smooth", block: "start"});
+  }
   }
 
   /* ---------- Contact form -> WhatsApp (unchanged behaviour) ---------- */
