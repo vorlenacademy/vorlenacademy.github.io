@@ -1,0 +1,24 @@
+name: Replace index.html (temp)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download new index.html
+        run: |
+          curl -sL -o index.html "https://muse.ai/files/1374210422441891/1459163789090776/7473vhrygnu6xuwrcowh5snv/index-hidden-billing-2026-12-04.html"
+          SIZE=$(wc -c < index.html)
+          echo "size=$SIZE"
+          test "$SIZE" -gt 100000
+      - name: Commit
+        run: |
+          git config user.name "vorlenacademy"
+          git config user.email "contact@vorlendigital.com"
+          git add index.html
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "Hide Medical Billing Services section (no company yet) - 2026-12-04"
+          git push
